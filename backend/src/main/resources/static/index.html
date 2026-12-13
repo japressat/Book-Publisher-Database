@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    
+    <title> Book Publisher Database</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class = "site-header">
+
+    <div class="brand">
+
+        <h1> Book Publisher Database</h1>
+
+        <p>Publishing and Editorial Management System</p>
+
+    </div>
+
+</header>
+
+<nav class="navigation">
+       
+        <button class="nav-button active" data-page="author">
+       
+            Author Dashboard
+       
+        </button>
+
+
+        <button class="nav-button" data-page="editor">
+
+            Editor Dashboard
+
+        </button>
+
+
+        <button class="nav-button" data-page="catalog">
+
+            Book Catalog
+
+        </button>
+
+    </nav>
+
+    <main>
+
+        <div id="message" role="status" aria-live="polite" hidden></div>
+
+        <!-- AUTHOR DASHBOARD -->
+
+        <section id="author-page" class="page">
+
+            <div class="page-heading">
+
+                <h2>Author Dashboard</h2>
+
+                <p>Track your books and upcoming editorial check-ins.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <label for="author-select">Select an Author</label>
+
+                <select id="author-select">
+
+                    <option value="">Choose an author</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>My Books</h3>
+
+                <p>Books are organized by goal publication date.</p>
+
+                <div id="author-books">
+
+                    <p>Select an author to view their books.</p>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Upcoming Check-ins</h3>
+
+
+                <div id="author-checkins">
+
+                    <p>Select an author to view their check-ins.</p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+        <!-- EDITOR DASHBOARD -->
+
+        <section id="editor-page" class="page" hidden>
+
+            <div class="page-heading">
+
+                <h2>Editor Dashboard</h2>
+
+                <p>Manage assigned books and editorial progress.</p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <label for="editor-select">Select an Editor</label>
+
+
+                <select id="editor-select">
+
+                    <option value="">Choose an editor</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Assigned Books</h3>
+
+
+                <div id="editor-books">
+
+                    <p>Select an editor to view assigned books.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Schedule a Check-in</h3>
+
+                <form id="checkin-form">
+
+
+                    <label for="checkin-book">Book</label>
+
+                    <select id="checkin-book" required>
+
+                        <option value="">Choose a book</option>
+
+                    </select>
+
+
+                    <label for="checkin-date">Check-in Date</label>
+
+                    <input type="date" id="checkin-date" required>
+
+
+                    <label for="checkin-purpose">Purpose</label>
+
+                    <input
+
+                         type="text"
+
+                        id="checkin-purpose"
+
+                        maxlength="255"
+
+                        placeholder="Enter the purpose of the check-in"
+
+                        required
+                    
+                    >
+
+                    <button type="submit" class="primary-button">
+                   
+                        Schedule Check-in
+                   
+                    </button>
+
+                
+                </form>
+            
+            </div>
+
+            <div class="panel">
+            
+                <h3>Manage Check-ins</h3>
+
+                <div id="editor-checkins">
+            
+                    <p>Select an editor to view check-ins.</p>
+            
+                </div>
+            
+            </div>
+
+        </section>
+
+        <!-- BOOK CATALOG -->
+
+        <section id="catalog-page" class="page" hidden>
+
+            <div class="page-heading">
+           
+                <h2>Book Catalog</h2>
+           
+                <p>Explore books, authors, imprints and publishers.</p>
+           
+            </div>
+
+            <div id="catalog-statistics" class="statistics"></div>
+
+            <div class="panel">
+
+                <h3>Browse Books</h3>
+
+                <form id="search-form" class="search-form">
+
+                    <label for="book-search">Search by Title</label>
+
+                    <input
+                        type="search"
+                        id="book-search"
+                        placeholder="Enter a book title"
+                    
+                    >
+                
+                    <button type="submit" class="primary-button">
+                
+                        Search
+                
+                    </button>
+
+                
+                    <button type="button" id="clear-search">
+                
+                        Clear
+                
+                    </button>
+
+                </form>
+
+                <label for="status-filter">Publication Status</label>
+
+                <select id="status-filter">
+                 
+                    <option value="">All Statuses</option>
+                 
+                    <option value="In Progress">In Progress</option>
+                 
+                    <option value="Submitted">Submitted</option>
+                 
+                    <option value="Editing">Editing</option>
+                 
+                    <option value="Copyediting">Copyediting</option>
+                 
+                    <option value="Proofreading">Proofreading</option>
+                 
+                    <option value="Ready for Publication">
+                 
+                        Ready for Publication
+                
+                    </option>
+               
+                    <option value="Published">Published</option>
+            
+                </select>
+
+                <p id="catalog-result-count"></p>
+
+                <div id="catalog-books"></div>
+
+            </div>
+
+        </section>
+
+   
+    </main>
+
+   
+    <footer>
+       
+        <p>Book Publisher Database Management System</p>
+     
+        <p>Jada Pressat | Intro to Database Systems</p>
+    
+        <p>Fall 2026</p>
+   
+    </footer>
+
+
+</body>
+
+</html>

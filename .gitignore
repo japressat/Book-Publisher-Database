@@ -1,0 +1,24 @@
+# macOS system files
+.DS_Store
+
+# Maven build files
+target/
+*.class
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.iml
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+
+# Log files
+*.log
+logs/
